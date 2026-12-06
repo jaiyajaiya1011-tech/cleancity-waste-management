@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanCity - Smart Waste Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#home" class="logo">🌿 CleanCity</a>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#report">Report Waste</a>
+        <a href="#track">Track Request</a>
+        <a href="#admin">Admin</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tagline">♻️ SMART WASTE MANAGEMENT</p>
+        <h1>Keep Your City <span>Clean & Green</span></h1>
+        <p>Report garbage problems and request waste collection easily with CleanCity.</p>
+        <a href="#report" class="primary-btn">Report Waste Now →</a>
+    </div>
+    <div class="hero-image">
+        <div class="eco-icon">🌍</div>
+        <h2>Clean City, Healthy Life</h2>
+        <p>Let's make our surroundings better.</p>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <h2>About CleanCity</h2>
+    <p class="section-description">A smart platform connecting citizens with waste collection administrators.</p>
+    <div class="feature-container">
+        <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Easy Reporting</h3>
+            <p>Report waste problems easily.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📍</div>
+            <h3>Location Details</h3>
+            <p>Share the location of garbage.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Track Requests</h3>
+            <p>Check your request status.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section report-section" id="report">
+    <h2>Report Waste Collection</h2>
+    <p class="section-description">Fill in the details to submit a request.</p>
+
+    <form id="wasteForm" class="report-form">
+        <div class="form-group">
+            <label for="citizenName">Full Name</label>
+            <input type="text" id="citizenName" placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="10 digit phone number" pattern="[0-9]{10}" maxlength="10" required>
+        </div>
+
+        <div class="form-group">
+            <label for="location">Waste Location</label>
+            <input type="text" id="location" placeholder="Enter area or street" required>
+        </div>
+
+        <div class="form-group">
+            <label for="wasteType">Waste Category</label>
+            <select id="wasteType" required>
+                <option value="">Select waste type</option>
+                <option value="Household Waste">Household Waste</option>
+                <option value="Plastic Waste">Plastic Waste</option>
+                <option value="Food Waste">Food Waste</option>
+                <option value="Medical Waste">Medical Waste</option>
+                <option value="Industrial Waste">Industrial Waste</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Problem Description</label>
+            <textarea id="description" rows="4" placeholder="Describe the problem..." required></textarea>
+        </div>
+
+        <button type="submit" class="primary-btn full-btn">Submit Request</button>
+        <p id="formMessage" class="message" role="status"></p>
+    </form>
+</section>
+
+<section class="section" id="track">
+    <h2>Track Your Request</h2>
+    <p class="section-description">Enter your request ID to check its status.</p>
+    <div class="track-box">
+        <input type="text" id="trackingId" placeholder="Enter Request ID">
+        <button type="button" id="trackBtn" class="primary-btn">Track</button>
+    </div>
+    <div id="trackingResult"></div>
+</section>
+
+<section class="section admin-section" id="admin">
+    <h2>Admin Dashboard</h2>
+    <p class="section-description">Manage waste collection requests.</p>
+
+    <div class="admin-login" id="adminLogin">
+        <h3>🔐 Admin Login</h3>
+        <input type="text" id="adminUsername" placeholder="Admin Username">
+        <input type="password" id="adminPassword" placeholder="Admin Password">
+        <button type="button" id="loginBtn" class="primary-btn">Login</button>
+        <p id="loginMessage"></p>
+    </div>
+
+    <div id="dashboard" class="dashboard hidden">
+        <div class="dashboard-header">
+            <h3>Welcome, Administrator!</h3>
+            <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Total Requests</h3>
+                <p id="totalRequests">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <p id="pendingRequests">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>In Progress</h3>
+                <p id="progressRequests">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Completed</h3>
+                <p id="completedRequests">0</p>
+            </div>
+        </div>
+
+        <h3 class="table-heading">Collection Requests</h3>
+
+        <div class="filter-box">
+            <input type="text" id="searchRequest" placeholder="Search requests">
+            <select id="statusFilter">
+                <option value="All">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Name</th>
+                        <th>Location</th>
+                        <th>Waste Type</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="requestTable"></tbody>
+            </table>
+        </div>
+
+        <p id="emptyMessage">No requests available.</p>
+    </div>
+</section>
+
+<footer class="footer">
+    <h2>🌿 CleanCity</h2>
+    <p>Clean City, Healthy Life.</p>
+    <p>© 2026 CleanCity. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+              </html>
+              
